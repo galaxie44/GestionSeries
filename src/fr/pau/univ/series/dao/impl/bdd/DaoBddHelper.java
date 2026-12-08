@@ -63,6 +63,8 @@ public class DaoBddHelper {
 			switch (action) {
 			case PERSIST:
 				em.persist(obj);
+				// Flush immédiat pour que GenerationType.IDENTITY renseigne l'id avant le JSON 201.
+				em.flush();
 				break;
 			case MERGE:
 				em.merge(obj);

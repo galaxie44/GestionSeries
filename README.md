@@ -105,9 +105,16 @@ Recherche, filtre « à voir », progression %, marquer saison vue, toasts flash
 | GET | `/api/serie/all` | — | public |
 | GET | `/api/serie/{id}` | — | public |
 | POST | `/api/serie/add` | `nom`, `token` | admin |
+| PUT | `/api/serie/update` | `id`, `nom`, `token` | admin |
 | DELETE | `/api/serie/delete/{id}` | query `token` | admin |
-| POST | `/api/saison/add` | `serieId`, `nom`, `token` | admin |
-| POST | `/api/episode/add` | `saisonId`, `titre`, `token` (+ `numero` optionnel) | admin |
+| GET | `/api/saison/{id}` | — | public |
+| POST | `/api/saison/add` | `serieId`, `nom`, `token` (+ `numero` optionnel) | admin |
+| PUT | `/api/saison/update` | `id`, `token` (+ `nom` / `numero`) | admin |
+| DELETE | `/api/saison/delete/{id}` | query `token` | admin |
+| GET | `/api/episode/{id}` | — | public |
+| POST | `/api/episode/add` | `saisonId`, `titre`, `numero`, `token` (**numero obligatoire**, PDF p.20) | admin |
+| PUT | `/api/episode/update` | `id`, `token` (+ `titre` / `numero` / `vu`) | admin |
+| DELETE | `/api/episode/delete/{id}` | query `token` | admin |
 
 ### Phase C — Sécurité JWT
 

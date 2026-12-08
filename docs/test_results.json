@@ -12,12 +12,37 @@
     {
         "Test":  "POST serie/add admin",
         "OK":  true,
-        "Detail":  "status=201"
+        "Detail":  "status=201 id=8"
     },
     {
         "Test":  "Serie appears in GET all",
         "OK":  true,
-        "Detail":  "name=TestAPI_153526"
+        "Detail":  "name=TestAPI_095841"
+    },
+    {
+        "Test":  "PUT serie/update",
+        "OK":  true,
+        "Detail":  "status=200"
+    },
+    {
+        "Test":  "POST saison/add id\u003e0",
+        "OK":  true,
+        "Detail":  "status=201 id=10 body={\"episodes\":[],\"id\":10,\"nom\":\"SaisonTest\",\"numero\":1,\"toutVu\":true}"
+    },
+    {
+        "Test":  "POST episode/add sans numero =\u003e 400",
+        "OK":  true,
+        "Detail":  "status=400"
+    },
+    {
+        "Test":  "POST episode/add avec numero",
+        "OK":  true,
+        "Detail":  "status=201 id=36"
+    },
+    {
+        "Test":  "GET episode/{id}",
+        "OK":  true,
+        "Detail":  "status=200"
     },
     {
         "Test":  "POST login user",
@@ -32,11 +57,16 @@
     {
         "Test":  "GET /liste UI",
         "OK":  true,
-        "Detail":  "status=200 len=93955"
+        "Detail":  "status=200 len=106444"
     },
     {
         "Test":  "login bad password expect 400",
         "OK":  true,
         "Detail":  "status=400"
+    },
+    {
+        "Test":  "DELETE serie/delete/{id}",
+        "OK":  true,
+        "Detail":  "status=200"
     }
 ]
